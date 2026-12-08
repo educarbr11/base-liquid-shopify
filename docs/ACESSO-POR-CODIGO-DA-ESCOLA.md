@@ -14,16 +14,23 @@ participa no carrinho, descrito abaixo.
 | **loja-gate** (Cloudflare Worker) | Mostra a página de acesso, valida o código, cria a sessão (cookie `dogo_acesso`) | repositório `educarbr11/loja-gate`; documentação completa em `docs/CONFIGURACAO-E-INTEGRACOES.md` lá |
 | **DoGo Escolas** | Fonte da verdade dos códigos (escola + campanha + cupom nativo) | repositório `dogo-escolas`, `escolas.dogomaker.com` |
 | **App proxy da Shopify** | Expõe `/apps/dogo-escolas/coupon` na loja e assina a chamada ao DoGo Escolas | configurado no app "DoGo Escolas" |
-| **Este tema** | Campo "cupom da escola" no carrinho e gravação de `cart.attributes` | `snippets/school-coupon.liquid`, `snippets/cart-codes.liquid`, `assets/carrinho.js`, `assets/cupom-desconto.js` |
+| **Este tema** | Cupom de desconto da escola, preenchido e aplicado sozinho no carrinho, e preservação de `cart.attributes` | `snippets/cart-codes.liquid`, `assets/carrinho.js`, `assets/cupom-desconto.js` |
 | **Cloudflare** | Rota do Worker e regra de limite de requisições | zona `dogomaker.com` |
 
 ## O que o tema faz
 
-- Mostra, no carrinho, os campos separados **cupom da escola** e **cupom de desconto**.
-- Valida o código da escola em `GET /apps/dogo-escolas/coupon?code=…` e grava no carrinho
-  `dogo_school_code`, `dogo_school_id` e `dogo_campaign_id` (via `/cart/update.js`).
-- O Worker grava os mesmos três atributos quando a pessoa entra com o código, então o carrinho já abre identificado.
-- Opção do tema: **Mostrar cupom da escola** (`cart_show_school_coupon`).
+- O carrinho mostra **só o cupom de desconto**. Não há campo para digitar o código da escola: a pessoa já o
+  informou para entrar na loja, e esse código é o mesmo cupom que dá o desconto.
+- Quando o carrinho tem itens e `dogo_school_code`, o cupom vem **preenchido e registrado sozinho**
+  (`GET /discount/<código>`, que guarda o cupom na sessão da loja). Quem usa **Remover** não o vê voltar nessa
+  sessão do navegador. O valor do desconto é sempre confirmado no checkout da Shopify.
+- O Worker grava `dogo_school_code`, `dogo_school_id` e `dogo_campaign_id` nos atributos do carrinho quando a
+  pessoa entra com o código. É isso que identifica o pedido no DoGo Escolas. O tema **nunca apaga** esses
+  atributos e guarda uma cópia no navegador (`localStorage`, `dogo-school-attributes`, por 7 dias, o mesmo tempo
+  da sessão do portão) para recolocá-los se o carrinho for recriado, por exemplo depois de uma compra.
+- **Nada disso bloqueia o checkout.** O tema não valida código nenhum antes de finalizar. Se o registro do cupom
+  falhar, o cliente continua para o checkout e pode digitar o cupom lá. O botão espera o registro do cupom por no
+  máximo 3 segundos.
 
 > Com o portão ligado, `/cart.js`, `/cart/*.js` e o proxy só funcionam para quem já entrou com um código. Não crie
 > funções do tema que dependam de endpoints públicos da Shopify para visitantes sem sessão.

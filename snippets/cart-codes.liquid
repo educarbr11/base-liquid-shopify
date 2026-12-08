@@ -1,19 +1,10 @@
 {% doc %}
-  Códigos do carrinho em dois blocos expansíveis: código da escola e cupom de desconto.
+  Cupom de desconto do carrinho. O código da escola usado para entrar na loja é o mesmo cupom:
+  vem preenchido e registrado automaticamente (assets/cupom-desconto.js).
   @param {string} id - Prefixo único dos campos.
 {% enddoc %}
 
-{%- assign school_field_id = id | append: 'School' -%}
 <div class="cart-codes">
-  {%- if settings.cart_show_school_coupon != false -%}
-    <details class="cart-code" data-cart-code="school">
-      <summary class="cart-code__summary">{{ 'sections.cart.school_coupon_toggle' | t }}</summary>
-      <div class="cart-code__body">
-        {% render 'school-coupon', id: school_field_id %}
-      </div>
-    </details>
-  {%- endif -%}
-
   <details class="cart-code" data-cart-code="discount">
     <summary class="cart-code__summary">{{ 'sections.cart.discount_coupon_toggle' | t }}</summary>
     <div
@@ -22,6 +13,8 @@
       data-applied-label="{{ 'sections.cart.discount_coupon_applied' | t | escape }}"
       data-empty-label="{{ 'sections.cart.discount_coupon_empty' | t | escape }}"
       data-error-label="{{ 'sections.cart.discount_coupon_error' | t | escape }}"
+      data-school-label="{{ 'sections.cart.discount_coupon_school_applied' | t | escape }}"
+      data-school-code="{{ cart.attributes.dogo_school_code | escape }}"
     >
       <label class="discount-coupon__label" for="{{ id | escape }}Discount">{{ 'sections.cart.discount_coupon_label' | t }}</label>
       <div class="discount-coupon__controls">
@@ -55,7 +48,6 @@
   .cart-code[open] > .cart-code__summary::after { content: '−'; }
   .cart-code__summary:focus-visible { outline: 2px solid var(--color-accent, #ff004c); outline-offset: -2px; }
   .cart-code__body { padding: 0 16px 16px; }
-  .cart-code .school-coupon { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
   .discount-coupon__label { display: block; margin-bottom: 8px; font-weight: 700; }
   .discount-coupon__controls { display: flex; flex-wrap: wrap; gap: 8px; }
   .discount-coupon__input { flex: 1 1 180px; width: 100%; min-width: 0; min-height: 48px; border-radius: 12px; font-size: 1rem; }
