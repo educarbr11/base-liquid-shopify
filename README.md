@@ -235,6 +235,13 @@ shopify theme push --store SUA-LOJA.myshopify.com --unpublished
 
 ---
 
+## Integrações
+
+- **Acesso por código da escola:** a loja só abre para quem informar um código válido do DoGo Escolas. O bloqueio é
+  feito pelo Worker [`loja-gate`](https://github.com/educarbr11/loja-gate) (Cloudflare); este tema cuida do cupom da
+  escola no carrinho. Veja [`docs/ACESSO-POR-CODIGO-DA-ESCOLA.md`](docs/ACESSO-POR-CODIGO-DA-ESCOLA.md).
+- **DoGo Escolas:** valida o código pelo app proxy `/apps/dogo-escolas/coupon`.
+
 ## Licença
 
 Uso livre pela [Team Lecdt](https://lecdt.com) e por quem clonar esta base.
