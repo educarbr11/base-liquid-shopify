@@ -266,6 +266,17 @@
       },
       {
         "type": "header",
+        "content": "Cupom da escola no carrinho"
+      },
+      {
+        "type": "number",
+        "id": "cart_discount_percent",
+        "default": 10,
+        "label": "Porcentagem do desconto exibida",
+        "info": "Aparece na etiqueta do cupom fixo do carrinho. O desconto aplicado de verdade é o da campanha, configurado no DoGo Escolas e confirmado na finalização da compra."
+      },
+      {
+        "type": "header",
         "content": "Drawer do carrinho"
       },
       {

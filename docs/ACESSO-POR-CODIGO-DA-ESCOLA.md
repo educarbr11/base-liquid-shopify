@@ -19,11 +19,16 @@ participa no carrinho, descrito abaixo.
 
 ## O que o tema faz
 
-- O carrinho mostra **só o cupom de desconto**. Não há campo para digitar o código da escola: a pessoa já o
-  informou para entrar na loja, e esse código é o mesmo cupom que dá o desconto.
-- Quando o carrinho tem itens e `dogo_school_code`, o cupom vem **preenchido e registrado sozinho**
-  (`GET /discount/<código>`, que guarda o cupom na sessão da loja). Quem usa **Remover** não o vê voltar nessa
-  sessão do navegador. O valor do desconto é sempre confirmado no checkout da Shopify.
+- O carrinho mostra **só o cupom da escola**, num bloco fixo e compacto (uma linha: "Cupom NSL2027" e a etiqueta
+  "10% de desconto"). Não há campo, "Aplicar" nem "Remover": a pessoa já informou o código para entrar na loja, e
+  esse código é o mesmo cupom que dá o desconto. Sem `dogo_school_code` no carrinho, o bloco fica escondido.
+- A **porcentagem exibida** vem da configuração do tema **Configurações do tema → Carrinho → Porcentagem do
+  desconto exibida** (`cart_discount_percent`, padrão 10). Ela é só o texto da etiqueta: o desconto real é o da
+  campanha no DoGo Escolas, confirmado no checkout da Shopify. Se a campanha usar outro percentual, ajuste aqui.
+- Quando o carrinho tem itens e `dogo_school_code`, o cupom é **registrado sozinho**
+  (`GET /discount/<código>`, que guarda o cupom na sessão da loja), uma vez por sessão do navegador e de novo se a
+  escola mudar. Se o registro falhar, o bloco mostra um aviso curto e tenta de novo na próxima atualização do
+  carrinho.
 - O Worker grava `dogo_school_code`, `dogo_school_id` e `dogo_campaign_id` nos atributos do carrinho quando a
   pessoa entra com o código. É isso que identifica o pedido no DoGo Escolas. O tema **nunca apaga** esses
   atributos e guarda uma cópia no navegador (`localStorage`, `dogo-school-attributes`, por 7 dias, o mesmo tempo
